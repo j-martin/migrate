@@ -82,6 +82,7 @@ Options:
   -prefetch N      Number of migrations to load in advance before executing (default 10)
   -lock-timeout N  Allow N seconds to acquire database lock (default 15)
   -verbose         Print verbose logging
+  -json            Print logs in JSON format
   -version         Print version
   -help            Print usage
 

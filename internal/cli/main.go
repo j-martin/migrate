@@ -48,7 +48,7 @@ func newFlagSetWithHelp(name string) (*flag.FlagSet, *bool) {
 }
 
 // set main log
-var log = &Log{}
+var log *Log
 
 func printUsageAndExit() {
 	flag.Usage()
@@ -63,6 +63,7 @@ func Main(version string) {
 	helpPtr := flag.Bool("help", false, "")
 	versionPtr := flag.Bool("version", false, "")
 	verbosePtr := flag.Bool("verbose", false, "")
+	jsonPtr := flag.Bool("json", false, "")
 	prefetchPtr := flag.Uint("prefetch", 10, "")
 	lockTimeoutPtr := flag.Uint("lock-timeout", 15, "")
 	pathPtr := flag.String("path", "", "")
@@ -81,6 +82,7 @@ Options:
   -prefetch N      Number of migrations to load in advance before executing (default 10)
   -lock-timeout N  Allow N seconds to acquire database lock (default 15)
   -verbose         Print verbose logging
+  -json            Print logs in JSON format
   -version         Print version
   -help            Print usage
 
@@ -100,7 +102,7 @@ Database drivers: `+strings.Join(database.List(), ", ")+"\n", createUsage, gotoU
 	flag.Parse()
 
 	// initialize logger
-	log.verbose = *verbosePtr
+	log = NewLog(*verbosePtr, *jsonPtr)
 
 	// show cli version
 	if *versionPtr {
